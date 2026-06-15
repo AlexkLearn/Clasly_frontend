@@ -172,7 +172,7 @@ export default function ClassesList () {
                 </SelectItem>
                 {
                   subjects.map(subject => (
-                    <SelectItem key={subject.id} value={subject.name}>
+                    <SelectItem key={subject.id} value={String(subject.id)}>
                       { subject.name }
                     </SelectItem>
                   ))
@@ -193,7 +193,7 @@ export default function ClassesList () {
                 </SelectItem>
                 {
                   teachers.map(teacher => (
-                    <SelectItem key={teacher.id} value={teacher.name}>
+                    <SelectItem key={teacher.id} value={String(teacher.id)}>
                       {teacher.name}
                     </SelectItem>
                   ))
