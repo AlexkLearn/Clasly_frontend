@@ -105,9 +105,10 @@ const options: CreateDataProviderOptions ={
           statusCode: 404,
         } as HttpError;
       }
-      
+
       return json.data;
     },
+    
   }
 
 }
