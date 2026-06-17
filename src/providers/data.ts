@@ -1,7 +1,7 @@
-import { CreateResponse, GetOneResponse, ListResponse } from "@/types";
 import { createDataProvider, CreateDataProviderOptions } from "@refinedev/rest";
-import { BACKEND_BASE_URL } from "@/constants";
 import { HttpError } from "@refinedev/core";
+import { CreateResponse, GetOneResponse, ListResponse } from "@/types";
+import { BACKEND_BASE_URL } from "@/constants";
 
 
 if (!BACKEND_BASE_URL)
