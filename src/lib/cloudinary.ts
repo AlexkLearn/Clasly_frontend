@@ -37,15 +37,14 @@ export const bannerPhoto = ( imageCldPubId: string, name: string ) => {
       source(
         text(
           name,
-          new TextStyle('roboto', 100)
+          new TextStyle('roboto', 90)
             .fontWeight('bold')
         )
-        .textColor('white')
+        .textColor('#F5EBE6')
       )
       .position(
         new Position()
           .gravity( compass('west') )
-          .offsetY(0.2)
           .offsetX(0.02)
       )
     );
