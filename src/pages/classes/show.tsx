@@ -37,7 +37,7 @@ export default function ShowClassDetails () {
     )
   }
 
-  const teacherName = classDetails.teacher?.name ?? 'Uknown';
+  const teacherName = classDetails.teacher?.name ?? 'Unknown';
   const teacherInitials = teacherName
     .split(' ')
     .filter(Boolean)
@@ -62,11 +62,11 @@ export default function ShowClassDetails () {
 
       <div className="banner">
         {
-          bannerUrl && bannerCldPubId
+          bannerUrl && bannerCldPubId && name?.trim()
             ? <AdvancedImage
                 alt="Class banner"
                 cldImg={
-                  bannerPhoto(bannerCldPubId, name)
+                  bannerPhoto(bannerCldPubId, name.trim())
                 }
               />
             : <div className="placeholder" />

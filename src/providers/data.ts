@@ -99,7 +99,14 @@ const options: CreateDataProviderOptions ={
 
       const json: GetOneResponse = await response.json();
 
-      return json.data ?? {};
+      if (!json.data) {
+        throw {
+          message: "Resource not found.",
+          statusCode: 404,
+        } as HttpError;
+      }
+      
+      return json.data;
     },
   }
 
