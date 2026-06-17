@@ -13,20 +13,21 @@ import routerProvider, {
   UnsavedChangesNotifier,
   DocumentTitleHandler,
 } from "@refinedev/react-router";
-import { ErrorComponent } from "./components/refine-ui/layout/error-component";
-import { Layout } from "./components/refine-ui/layout/layout";
-import { Header } from "./components/refine-ui/layout/header";
-import { useNotificationProvider } from "./components/refine-ui/notification/use-notification-provider";
-import { Toaster } from "./components/refine-ui/notification/toaster";
-import { ThemeProvider } from "./components/refine-ui/theme/theme-provider";
+import { ErrorComponent } from "@/components/refine-ui/layout/error-component";
+import { Layout } from "@/components/refine-ui/layout/layout";
+import { Header } from "@/components/refine-ui/layout/header";
+import { useNotificationProvider } from "@/components/refine-ui/notification/use-notification-provider";
+import { Toaster } from "@/components/refine-ui/notification/toaster";
+import { ThemeProvider } from "@/components/refine-ui/theme/theme-provider";
 import "./App.css";
-import { dataProvider } from "./providers/data";
-import Dashboard from "./pages/Dashboard";
+import { dataProvider } from "@/providers/data";
+import Dashboard from "@/pages/Dashboard";
 import { BookOpen, GraduationCap, Home } from "lucide-react";
-import SubjectsList from "./pages/subjects/list";
-import SubjectsCreate from "./pages/subjects/create";
-import ClassesList from "./pages/classes/list";
-import ClassesCreate from "./pages/classes/create";
+import SubjectsList from "@/pages/subjects/list";
+import SubjectsCreate from "@/pages/subjects/create";
+import ClassesList from "@/pages/classes/list";
+import ClassesCreate from "@/pages/classes/create";
+import ShowClassDetails from "@/pages/classes/show";
 
 
 function App() {
@@ -62,6 +63,7 @@ function App() {
                   name: 'classes',
                   list: '/classes',
                   create: '/classes/create',
+                  show: '/classes/show/:d',
                   meta: { label: 'Classes', icon: <GraduationCap /> }
                 },
               ]}
@@ -83,6 +85,7 @@ function App() {
                   <Route path="classes">
                     <Route index element={ <ClassesList /> } />
                     <Route path="create" element={ <ClassesCreate /> } />
+                    <Route path="show/:id" element={ <ShowClassDetails /> } />
                   </Route>
 
                 </Route>
